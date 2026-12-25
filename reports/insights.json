@@ -1,0 +1,75 @@
+{
+  "total_patients": 10000,
+  "raw_rows": 10000,
+  "current_smokers": 3015,
+  "former_smokers": 2722,
+  "never_smoked": 4263,
+  "current_smoker_pct": 30.15,
+  "ever_smoked_pct": 57.37,
+  "avg_cigarettes_per_day_current": 17.11,
+  "avg_years_smoking_current": 17.67,
+  "avg_years_smoking_former": 16.18,
+  "avg_bmi": 26.53,
+  "avg_cholesterol": 196.89,
+  "avg_systolic_bp": 123.2,
+  "avg_diastolic_bp": 77.43,
+  "avg_heart_rate": 74.94,
+  "avg_health_risk_score": 29.89,
+  "most_common_condition_overall": "No Diagnosed Condition",
+  "most_common_condition_excl_none": "COPD",
+  "diagnosed_pct_by_status": {
+    "Current Smoker": 57.45,
+    "Former Smoker": 56.94,
+    "Never Smoked": 58.41
+  },
+  "avg_risk_by_status": {
+    "Current Smoker": 58.33,
+    "Former Smoker": 30.41,
+    "Never Smoked": 9.45
+  },
+  "avg_chol_by_status": {
+    "Current Smoker": 202.5,
+    "Former Smoker": 194.6,
+    "Never Smoked": 194.4
+  },
+  "avg_systolic_by_status": {
+    "Current Smoker": 126.02,
+    "Former Smoker": 121.94,
+    "Never Smoked": 122.0
+  },
+  "avg_bmi_by_status": {
+    "Current Smoker": 26.6,
+    "Former Smoker": 26.55,
+    "Never Smoked": 26.46
+  },
+  "avg_hr_by_status": {
+    "Current Smoker": 76.97,
+    "Former Smoker": 74.16,
+    "Never Smoked": 74.02
+  },
+  "high_risk_patients": 2776,
+  "heavy_smokers": 1039,
+  "corr_years_cholesterol": 0.083,
+  "corr_years_systolic": 0.157,
+  "corr_cigs_hr": -0.004,
+  "corr_cigs_cholesterol": 0.021,
+  "smoking_by_age_group_pct": {
+    "18-29": 28.64,
+    "30-44": 30.19,
+    "45-59": 31.37,
+    "60-74": 30.06,
+    "75+": 30.16
+  },
+  "smoking_by_gender_pct": {
+    "Female": 30.3,
+    "Male": 30.23,
+    "Other": 24.34
+  },
+  "top_conditions_current_smokers": {
+    "COPD": 217,
+    "Reduced Lung Function": 200,
+    "Asthma": 170,
+    "Coronary Artery Disease": 169,
+    "Hypertension": 156
+  }
+}

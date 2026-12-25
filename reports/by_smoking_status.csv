@@ -1,0 +1,4 @@
+Smoking_Status,patients,avg_bmi,avg_cholesterol,avg_systolic,avg_diastolic,avg_hr,avg_risk,diagnosed_pct
+Current Smoker,3015,26.6,202.5,126.02,77.63,76.97,58.33,0.57
+Former Smoker,2722,26.55,194.6,121.94,77.07,74.16,30.41,0.57
+Never Smoked,4263,26.46,194.4,122.0,77.51,74.02,9.45,0.58

@@ -1,0 +1,6 @@
+Smoking_Category,patients,avg_risk,diagnosed_pct
+Former Smoker,2722,30.41,0.57
+Heavy (20+/day),1039,64.69,0.56
+Light (1-9/day),841,51.98,0.59
+Moderate (10-19/day),1135,57.22,0.58
+Non-Smoker,4263,9.45,0.58

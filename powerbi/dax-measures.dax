@@ -1,0 +1,27 @@
+-- Calculated columns
+Age Group = SWITCH(TRUE(), Patients[Age]<30,"18-29", Patients[Age]<45,"30-44", Patients[Age]<60,"45-59", Patients[Age]<75,"60-74","75+")
+Smoking Category = SWITCH(Patients[Smoking_Status],"Never Smoked","Non-Smoker","Former Smoker","Former Smoker",
+  IF(Patients[Cigarettes_Per_Day]<10,"Light (1-9/day)",IF(Patients[Cigarettes_Per_Day]<20,"Moderate (10-19/day)","Heavy (20+/day)")))
+Health Risk Score =
+  SWITCH(Patients[Smoking_Status],"Current Smoker",30,"Former Smoker",15,0)
+  + MIN(Patients[Cigarettes_Per_Day],30)/30*20 + MIN(Patients[Years_Smoking],40)/40*15
+  + IF(Patients[Systolic_BP_mmHg]>=140,10,IF(Patients[Systolic_BP_mmHg]>=130,5,0))
+  + IF(Patients[Total_Cholesterol_mg_dL]>=240,10,IF(Patients[Total_Cholesterol_mg_dL]>=200,5,0))
+  + IF(Patients[BMI]>=30,10,IF(Patients[BMI]>=25,5,0))
+  + IF(Patients[Resting_Heart_Rate_bpm]>90,5,0)
+Risk Band = SWITCH(TRUE(), Patients[Health Risk Score]<=20,"Low", Patients[Health Risk Score]<=45,"Moderate", Patients[Health Risk Score]<=70,"High","Very High")
+
+-- Measures
+Total Patients = COUNTROWS(Patients)
+Current Smokers = CALCULATE([Total Patients], Patients[Smoking_Status]="Current Smoker")
+Current Smoker % = DIVIDE([Current Smokers],[Total Patients])
+Avg Cigarettes Per Day = CALCULATE(AVERAGE(Patients[Cigarettes_Per_Day]), Patients[Smoking_Status]="Current Smoker")
+Avg Years Smoking = CALCULATE(AVERAGE(Patients[Years_Smoking]), Patients[Smoking_Status]="Current Smoker")
+Avg BMI = AVERAGE(Patients[BMI])
+Avg Cholesterol = AVERAGE(Patients[Total_Cholesterol_mg_dL])
+Avg Systolic BP = AVERAGE(Patients[Systolic_BP_mmHg])
+Avg Diastolic BP = AVERAGE(Patients[Diastolic_BP_mmHg])
+Avg Heart Rate = AVERAGE(Patients[Resting_Heart_Rate_bpm])
+Avg Health Risk Score = AVERAGE(Patients[Health Risk Score])
+Most Common Condition = CALCULATE(FIRSTNONBLANK(Patients[Health_Condition],1),
+  TOPN(1, FILTER(VALUES(Patients[Health_Condition]), Patients[Health_Condition]<>"No Diagnosed Condition"), [Total Patients]))
